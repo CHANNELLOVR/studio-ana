@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ana — Websites for small businesses</title>
+<meta name="description" content="Studio Ana builds fast, simple websites for small businesses in Abuja and abroad, with WhatsApp ordering and booking built in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident freelancer — clear prices, no jargon
+   IDEA: the work itself: real sites shown on a laptop and phone
+   PICTURE: device frames with screenshots of sites Ana built
+   COLOUR and TYPE: white, ink, cobalt accent, soft periwinkle panels; Sora + Inter
+   LAYOUT: header, hero + devices, what you get, work, pricing, how it works, FAQ, contact, terms & refunds, footer */
+:root{--ink:#111522;--muted:#545c70;--blue:#2f4bff;--blue2:#2238d6;--soft:#f2f4ff;--line:#e3e6f2;--wa:#1d9e52}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 17px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.section{padding:clamp(56px,8vw,100px) 0}
+.lead{color:var(--muted);font-size:19px;max-width:56ch;margin-top:14px}
+.kick{color:var(--blue);font-weight:600;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:12px;border:0;font:600 17px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue2)}
+.btn-wa{background:var(--wa);color:#fff}.btn-line{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+.logo{font:800 22px Sora,sans-serif;text-decoration:none}.logo span{color:var(--blue)}
+nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;font-weight:500}nav a:hover{color:var(--blue)}
+header .btn{min-height:44px;font-size:15px}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--muted);font-size:15px}.ticks span::before{content:"✓ ";color:var(--blue);font-weight:700}
+.devices{position:relative;padding-bottom:40px}
+.laptop{background:#1b1f2e;border-radius:16px 16px 6px 6px;padding:10px 10px 14px;box-shadow:0 30px 60px rgba(17,21,34,.22)}
+.laptop img{width:100%;display:block;border-radius:6px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.laptop::after{content:"";display:block;height:10px;margin:8px -24px -24px;background:#d5d9e6;border-radius:0 0 14px 14px}
+.phone{position:absolute;right:-10px;bottom:0;width:28%;background:#1b1f2e;border-radius:26px;padding:8px;box-shadow:0 24px 50px rgba(17,21,34,.3)}
+.phone img{width:100%;display:block;border-radius:20px;aspect-ratio:1/2;object-fit:cover;object-position:top}
+
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:30px}
+.feats div{background:var(--soft);border-radius:18px;padding:24px}
+.feats .ic{font-size:28px}.feats h3{margin:10px 0 6px}.feats p{color:var(--muted);font-size:15px}
+
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.card .in{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .tag{align-self:flex-start;background:var(--soft);color:var(--blue);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.card p{color:var(--muted);font-size:15px}.card a.more{margin-top:auto;font-weight:600;color:var(--blue);text-decoration:none}
+
+.pricing{background:var(--ink);color:#fff}
+.pricing h2{color:#fff}.pricing .lead{color:#b9bfd3}
+.toggle{display:inline-flex;background:#232838;border-radius:999px;padding:5px;margin-top:24px}
+.toggle button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#cfd4e6;font:600 15px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:28px}
+.plan{background:#1b2030;border:1px solid #2c3247;border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan.pop{background:#fff;color:var(--ink);border-color:#fff}
+.plan .badge{align-self:flex-start;background:var(--blue);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.plan .for{color:#9aa1b8;font-size:15px;margin-top:4px}.plan.pop .for{color:var(--muted)}
+.plan .price{margin:20px 0 4px;font:800 40px/1 Sora,sans-serif}.plan .price small{font:500 16px Inter,sans-serif;color:#9aa1b8}.plan.pop .price small{color:var(--muted)}
+.plan .setup{color:#cfd4e6;font-size:15px}.plan.pop .setup{color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px;flex:1}.plan li{padding:6px 0;display:flex;gap:10px;font-size:15px}.plan li::before{content:"✓";color:#7d8cff;font-weight:700}.plan.pop li::before{color:var(--blue)}
+.pnote{color:#9aa1b8;font-size:14px;margin-top:18px;max-width:70ch}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.steps div{border-top:3px solid var(--blue);padding-top:16px}.steps b{font:800 30px Sora,sans-serif;color:var(--blue)}.steps p{color:var(--muted);font-size:15px;margin-top:6px}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:16px 0;font-weight:600;font-size:18px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue)}details[open] summary::after{content:"−"}
+details p{color:var(--muted);padding-bottom:16px}
+
+.contact{background:var(--soft);border-radius:26px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.cl{display:grid;gap:12px}.cl a{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:600;border:1px solid var(--line);overflow-wrap:anywhere}
+.cl small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:24px}
+.legal h3{font-size:19px;margin-bottom:10px}.legal ul{color:var(--muted);font-size:15px;padding-left:20px;margin:0}.legal li{margin-bottom:8px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}.hero .wrap,.contact,.legal{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}.phone{width:34%;right:0}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Studio <span>Ana</span></a>
+  <nav><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn-blue" href="#contact">Get a website</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div class="rv">
+    <p class="kick">Web design · Abuja, Nigeria</p>
+    <h1>Websites that bring small businesses <em>more customers.</em></h1>
+    <p class="lead">I build fast, simple websites for bakers, caterers, shortlets, clinics and local services, with WhatsApp ordering and booking built in. Then I look after them for you every month.</p>
+    <div class="acts"><a class="btn btn-blue" href="#pricing">See prices</a><a class="btn btn-wa" id="waHero" href="#" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+    <div class="ticks"><span>Works perfectly on phones</span><span>Orders straight to WhatsApp</span><span>Updates included</span></div>
+  </div>
+  <div class="devices rv">
+    <div class="laptop"><img src="img/work-cakes.jpg" alt="Aramak Cakes website on a laptop"></div>
+    <div class="phone"><img src="img/work-cakes-m.jpg" alt="Aramak Cakes website on a phone"></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+  <p class="kick rv">What you get</p>
+  <h2 class="rv">Everything your business needs online</h2>
+  <div class="feats">
+    <div class="rv"><span class="ic">📱</span><h3>Made for phones</h3><p>Most of your customers find you on their phone. Your site looks great and loads fast there.</p></div>
+    <div class="rv"><span class="ic">💬</span><h3>WhatsApp ordering</h3><p>Customers pick what they want and send a complete order or booking to your WhatsApp.</p></div>
+    <div class="rv"><span class="ic">🔍</span><h3>Found on Google</h3><p>Set up so people searching for what you sell in your area can find you.</p></div>
+    <div class="rv"><span class="ic">🛠</span><h3>I look after it</h3><p>New prices, photos or menu items? Just send me a message and I'll update it.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="work" style="background:var(--soft)"><div class="wrap">
+  <p class="kick rv">Work</p>
+  <h2 class="rv">Sites I've built</h2>
+  <div class="work">
+    <article class="card rv"><img src="img/work-cakes.jpg" alt="Aramak Cakes website" loading="lazy"><div class="in"><span class="tag">Cake business · Abuja</span><h3>Aramak Cakes</h3><p>A cake gallery by occasion and an order form that sends size, flavour, date and design straight to WhatsApp.</p><a class="more" id="linkCakes" href="#" target="_blank" rel="noopener">View site →</a></div></article>
+    <article class="card rv"><img src="img/work-cleaning.jpg" alt="Fresh Nest Cleaning demo website" loading="lazy"><div class="in"><span class="tag">Demo · Cleaning company</span><h3>Fresh Nest Cleaning</h3><p>A UK cleaning company demo with an instant price calculator, booking form and postcode checker.</p><a class="more" id="linkClean" href="#" target="_blank" rel="noopener">View demo →</a></div></article>
+  </div>
+</div></section>
+
+<section class="section pricing" id="pricing"><div class="wrap">
+  <p class="kick rv" style="color:#8f9cff">Pricing</p>
+  <h2 class="rv">Simple, honest prices</h2>
+  <p class="lead rv">Pay a one-time setup fee, then a small monthly fee that covers hosting, updates and support.</p>
+  <div class="toggle rv" role="group" aria-label="Currency"><button aria-pressed="true" data-cur="ngn">🇳🇬 Nigeria (₦)</button><button aria-pressed="false" data-cur="gbp">🌍 International (£)</button></div>
+  <div class="plans" id="plans"></div>
+  <p class="pnote rv">Domain name (your web address, e.g. yourbusiness.com) is paid at cost and registered in your name. Prices are a guide; I'll give you a fixed quote before we start.</p>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+  <p class="kick rv">How it works</p>
+  <h2 class="rv">From chat to live website</h2>
+  <div class="steps">
+    <div class="rv"><b>1</b><h3>Chat</h3><p>Tell me about your business on WhatsApp or email. I'll suggest the right plan.</p></div>
+    <div class="rv"><b>2</b><h3>Design</h3><p>I build a first version using your photos, prices and details, usually within a week.</p></div>
+    <div class="rv"><b>3</b><h3>Review</h3><p>You check it and ask for changes. We adjust it until you're happy.</p></div>
+    <div class="rv"><b>4</b><h3>Go live</h3><p>Your site goes live on your own web address, and I keep it updated every month.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
+  <h2 class="rv" style="margin-bottom:16px">Questions</h2>
+  <div class="rv">
+    <details><summary>How do I pay?</summary><p>Securely online through Paystack (card, bank transfer or USSD), or by bank transfer. International clients can pay by card.</p></details>
+    <details><summary>Do I own my website?</summary><p>Your domain name is registered in your name. Once your setup fee is paid, your content and photos are yours. If you ever leave, I'll hand over your website files.</p></details>
+    <details><summary>What counts as an update?</summary><p>Changing prices, photos, menu items, opening hours, contact details or text. New pages or big new features are quoted separately.</p></details>
+    <details><summary>How long does it take?</summary><p>Most small business websites are ready in 5–10 working days once I have your photos and details.</p></details>
+    <details><summary>Can I cancel the monthly plan?</summary><p>Yes, with 30 days' notice. See the cancellation terms below.</p></details>
+  </div>
+</div></section>
+
+<section class="section" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact rv">
+    <div><h2>Let's build your website</h2><p class="lead">Send me a message with your business name and what you'd like. I usually reply the same day.</p></div>
+    <div class="cl">
+      <a id="waLink" href="#" target="_blank" rel="noopener">💬 <span><small>WhatsApp</small><span data-c="phone"></span></span></a>
+      <a id="telLink" href="#">📞 <span><small>Phone</small><span data-c="phone"></span></span></a>
+      <a id="mailLink" href="#">✉️ <span><small>Email</small><span data-c="email"></span></span></a>
+      <a href="#top">📍 <span><small>Based in</small>Abuja, Nigeria · working with clients worldwide</span></a>
+    </div>
+  </div>
+
+  <div class="legal" id="terms">
+    <div class="rv"><h3>Terms of service</h3><ul>
+      <li>Work starts once the setup fee (or agreed deposit) is paid and I have your content.</li>
+      <li>Your quote lists exactly what's included. Extra pages or features are quoted before any work is done.</li>
+      <li>Monthly plans cover hosting, small updates and support, and are billed monthly in advance.</li>
+      <li>Domain names are registered in the client's name and renewed at cost.</li>
+      <li>You confirm you have the right to use any photos, logos and text you send me.</li>
+    </ul></div>
+    <div class="rv" id="refunds"><h3>Refund & cancellation policy</h3><ul>
+      <li>If you cancel before design work begins, your setup fee is refunded in full.</li>
+      <li>If you cancel after work has begun, you receive a refund for any work not yet completed.</li>
+      <li>The setup fee is non-refundable once your website has been approved and published.</li>
+      <li>Monthly plans can be cancelled at any time with 30 days' notice. Payments already made for past months are not refunded.</li>
+      <li>Refunds are paid to the original payment method within 7–14 working days. Contact <span data-c="email"></span> to request one.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Studio Ana · Abuja, Nigeria</span><span><a href="#terms">Terms</a> · <a href="#refunds">Refunds</a> · <a id="mailFoot" href="#"></a></span></div></footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">💬 Chat</a>
+
+<script>
+{
+/* ===== YOUR DETAILS ===== */
+const ME = {
+  email: "kamarafantabintu@gmail.com",
+  phone: "0911 606 6704",
+  whatsapp: "2349116066704",
+  cakesLink: "#",     // paste your live Aramak Cakes link here
+  cleaningLink: "#"   // paste your live Fresh Nest demo link here
+};
+
+/* ===== PRICES ===== */
+const PLANS = {
+  ngn: [
+    {n: "Starter", for: "Food vendors, bakers, small shops", setup: "₦80,000", month: "₦15,000", list: ["1-page website", "Menu, price list or gallery", "WhatsApp order button", "Mobile friendly", "Monthly updates & hosting"]},
+    {n: "Business", pop: true, for: "Shortlets, salons, caterers, services", setup: "₦150,000", month: "₦25,000", list: ["Up to 5 sections or pages", "Order or booking form to WhatsApp", "Photo gallery & Google reviews", "Google Maps & basic SEO", "Monthly updates & hosting"]},
+    {n: "Professional", for: "Clinics, hospitals, schools, firms", setup: "₦300,000", month: "₦40,000", list: ["Multi-page website", "Services, team & booking pages", "Custom design to match your brand", "Priority updates & support", "Monthly updates & hosting"]}
+  ],
+  gbp: [
+    {n: "Starter", for: "Sole traders & small local businesses", setup: "£0", month: "£50", list: ["1-page website", "Contact or quote form", "Mobile friendly & fast", "Hosting & unlimited small updates", "12-month minimum"]},
+    {n: "Business", pop: true, for: "Cleaners, trades, salons, cafés", setup: "£0", month: "£80", list: ["Up to 5 pages", "Price calculator or booking form", "Google reviews & Maps", "Basic SEO setup", "Hosting & unlimited small updates", "12-month minimum"]},
+    {n: "One-off build", for: "Prefer to pay once?", setup: "From £450", month: "£20", list: ["Same quality website", "Pay once to own the build", "Optional £20/month care plan", "Hosting & small updates on the care plan"]}
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const wa = t => `https://wa.me/${ME.whatsapp}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('[data-c]').forEach(e => e.textContent = ME[e.dataset.c]);
+const hello = wa("Hi Studio Ana, I'd like a website for my business.");
+['#waHero', '#waLink', '#fab'].forEach(s => $(s).href = hello);
+$('#telLink').href = 'tel:' + ME.phone.replace(/\s/g, '');
+$('#mailLink').href = $('#mailFoot').href = 'mailto:' + ME.email; $('#mailFoot').textContent = ME.email;
+$('#linkCakes').href = ME.cakesLink; $('#linkClean').href = ME.cleaningLink;
+
+let cur = 'ngn';
+function draw() {
+  document.querySelectorAll('[data-cur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === cur));
+  $('#plans').innerHTML = PLANS[cur].map(p => `<div class="plan${p.pop ? ' pop' : ''}">${p.pop ? '<span class="badge">Most popular</span>' : ''}<h3>${p.n}</h3><p class="for">${p.for}</p>
+    <div class="price">${p.month}<small> / month</small></div><p class="setup">Setup: <b>${p.setup}</b></p>
+    <ul>${p.list.map(l => `<li>${l}</li>`).join('')}</ul>
+    <a class="btn ${p.pop ? 'btn-blue' : 'btn-line'}" style="${p.pop ? '' : 'background:transparent;color:#fff;border-color:#fff'}" target="_blank" rel="noopener" href="${wa(`Hi Studio Ana, I'm interested in the ${p.n} plan (${p.setup} setup, ${p.month}/month).`)}">Choose ${p.n}</a></div>`).join('');
+}
+document.querySelector('.toggle').addEventListener('click', e => { const b = e.target.closest('[data-cur]'); if (b) { cur = b.dataset.cur; draw(); } });
+draw();
+
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .1});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
